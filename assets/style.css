@@ -1,0 +1,137 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1f2937;
+    padding: 16px 40px;
+}
+.navbar .brand {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.navbar ul li a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color .15s;
+}
+.navbar ul li a:hover { color: #fff; }
+.navbar .logout {
+    color: #f87171;
+}
+
+/* ---------- Header / hero ---------- */
+.hero {
+    height: 260px;
+    background:
+        linear-gradient(rgba(17,24,39,.55), rgba(17,24,39,.55)),
+        url('https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero h1 {
+    color: #fff;
+    font-size: 40px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+
+/* ---------- Page content ---------- */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.container h2 {
+    margin-bottom: 18px;
+    color: #1f2937;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+}
+th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+th {
+    background: #f3f4f6;
+    font-weight: 600;
+}
+tr:hover td { background: #fafafa; }
+
+form.simple-form { margin-top: 10px; }
+form.simple-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+form.simple-form input[type=text],
+form.simple-form input[type=number],
+form.simple-form input[type=password],
+form.simple-form select {
+    padding: 9px 12px;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+button, .btn {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+button:hover, .btn:hover { background: #1d4ed8; }
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+.empty {
+    color: #6b7280;
+    font-style: italic;
+    margin-top: 10px;
+}
+.login-box {
+    max-width: 380px;
+    margin: 80px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+.login-box h2 { margin-bottom: 20px; text-align: center; }
+.hint { color: #6b7280; font-size: 13px; margin-top: 10px; }

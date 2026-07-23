@@ -1,0 +1,153 @@
+-- -- =========================================================
+-- --  MySQL Task Database
+-- --  Import with: mysql -u root -p < database.sql
+-- -- =========================================================
+
+-- DROP DATABASE IF EXISTS mysql_task;
+-- CREATE DATABASE mysql_task CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE mysql_task;
+
+-- -- -------------------------------------------------
+-- -- Table: customers
+-- -- salary  = "مرتب العميل" used in tasks 1 & 9
+-- -- password = added in task 11 for the login system
+-- -- -------------------------------------------------
+-- CREATE TABLE customers (
+--     id       INT AUTO_INCREMENT PRIMARY KEY,
+--     name     VARCHAR(100) NOT NULL,
+--     city     VARCHAR(100) NOT NULL,
+--     salary   DECIMAL(10,2) NOT NULL DEFAULT 0,
+--     password VARCHAR(255) NOT NULL   -- hashed with password_hash()
+-- );
+
+-- -- -------------å------------------------------------
+-- -- Table: products
+-- -- -------------------------------------------------
+-- CREATE TABLE products (
+--     id    INT AUTO_INCREMENT PRIMARY KEY,
+--     name  VARCHAR(100) NOT NULL,
+--     price DECIMAL(10,2) NOT NULL
+-- );
+
+-- -- -------------------------------------------------
+-- -- Table: orders  (one order belongs to one customer)
+-- -- -------------------------------------------------
+-- CREATE TABLE orders (
+--     id          INT AUTO_INCREMENT PRIMARY KEY,
+--     customer_id INT NOT NULL,
+--     order_date  DATE NOT NULL,
+--     FOREIGN KEY (customer_id) REFERENCES customers(id) ON DELETE CASCADE
+-- );
+
+-- -- -------------------------------------------------
+-- -- Table: order_items  (products inside every order)
+-- -- -------------------------------------------------
+-- CREATE TABLE order_items (
+--     id         INT AUTO_INCREMENT PRIMARY KEY,
+--     order_id   INT NOT NULL,
+--     product_id INT NOT NULL,
+--     quantity   INT NOT NULL,
+--     FOREIGN KEY (order_id)   REFERENCES orders(id)   ON DELETE CASCADE,
+--     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+-- );
+
+-- -- -------------------------------------------------
+-- -- Table: employees  (self-join: manager_id -> employees.id)
+-- -- -------------------------------------------------
+-- CREATE TABLE employees (
+--     id         INT AUTO_INCREMENT PRIMARY KEY,
+--     name       VARCHAR(100) NOT NULL,
+--     manager_id INT NULL,
+--     FOREIGN KEY (manager_id) REFERENCES employees(id) ON DELETE SET NULL
+-- );
+
+-- -- =========================================================
+-- --  SEED DATA
+-- --  Every customer's password below is: 123456
+-- --  (hashed with PHP password_hash / bcrypt)
+-- -- =========================================================
+
+-- INSERT INTO customers (name, city, salary, password) VALUES
+-- ('Ahmed Ali',      'Cairo',      25000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Tariq Hassan',   'Cairo',      18000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Mona Youssef',   'Alexandria', 32000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Sara Ibrahim',   'Alexandria', 15000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Khaled Mostafa', 'Giza',       21000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Nourhan Adel',   'Giza',       27000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Omar Samir',     'Mansoura',   19500, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Laila Fathy',    'Mansoura',   40000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Youssef Nabil',  'Cairo',      22500, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe'),
+-- ('Heba Karim',     'Alexandria', 12000, '$2y$10$31bdbJLUTEx0O1j6EHnee.U7oEqB0BwWZVvT39Sbw1uiWgOQ2jhfe');
+
+-- INSERT INTO products (name, price) VALUES
+-- ('Milk',      15.00),
+-- ('Orange',    8.00),
+-- ('Bread',     5.00),
+-- ('Cheese',    35.00),
+-- ('Chicken',   60.00),
+-- ('Rice',      22.00),
+-- ('Apples',    12.00),
+-- ('Chocolate', 18.00);
+
+-- -- Orders
+-- INSERT INTO orders (customer_id, order_date) VALUES
+-- (1, '2026-01-05'), (1, '2026-02-10'), (1, '2026-03-01'), (1, '2026-03-20'), (1, '2026-04-02'),
+-- (2, '2026-01-11'), (2, '2026-01-25'), (2, '2026-02-14'), (2, '2026-03-09'), (2, '2026-03-30'),
+-- (2, '2026-04-15'), (2, '2026-05-01'), (2, '2026-05-19'), (2, '2026-06-03'),
+-- (3, '2026-01-08'), (3, '2026-02-02'),
+-- (4, '2026-01-18'), (4, '2026-02-22'), (4, '2026-03-15'),
+-- (5, '2026-01-09'),
+-- (6, '2026-01-14'), (6, '2026-02-27'), (6, '2026-03-11'),
+-- (7, '2026-01-06'),
+-- (8, '2026-01-21'), (8, '2026-02-05'), (8, '2026-03-08'), (8, '2026-04-19'), (8, '2026-05-02'), (8, '2026-06-01'),
+-- (9, '2026-01-13'), (9, '2026-02-17'),
+-- (10,'2026-01-04');
+
+-- -- Order items (products bought per order)
+-- -- Quantities are scaled up so the "total quantity sold" reports
+-- -- (task 4 and task 8) produce meaningful numbers.
+-- INSERT INTO order_items (order_id, product_id, quantity) VALUES
+-- (1,1,30),(1,3,20),
+-- (2,2,50),(2,4,10),
+-- (3,1,20),(3,6,40),
+-- (4,5,10),(4,7,30),
+-- (5,1,60),
+-- (6,3,40),(6,8,20),
+-- (7,1,100),(7,2,30),
+-- (8,4,20),(8,6,10),
+-- (9,1,40),
+-- (10,2,70),(10,3,30),
+-- (11,5,20),
+-- (12,1,50),
+-- (13,6,30),
+-- (14,7,60),
+-- (15,1,80),(15,4,10),
+-- (16,2,20),
+-- (17,3,50),(17,5,10),
+-- (18,1,30),
+-- (19,6,20),
+-- (20,1,40),(20,2,40),
+-- (21,7,50),(21,8,30),
+-- (22,1,70),
+-- (23,3,20),
+-- (24,5,30),
+-- (25,1,90),(25,2,20),
+-- (26,4,30),
+-- (27,6,50),
+-- (28,1,20),
+-- (29,7,40),
+-- (30,8,60),
+-- (31,1,30),(31,3,30),
+-- (32,2,50),
+-- (33,1,120),(33,6,40);
+
+-- -- Employees (self join: some employees report to other employees)
+-- INSERT INTO employees (name, manager_id) VALUES
+-- ('Mahmoud Adel',   NULL),   -- 1: General Manager (no manager)
+-- ('Rana Sherif',    1),      -- 2: reports to Mahmoud
+-- ('Hossam Fawzy',   1),      -- 3: reports to Mahmoud
+-- ('Dina Magdy',     2),      -- 4: reports to Rana
+-- ('Amr Salah',      2),      -- 5: reports to Rana
+-- ('Yasmin Tarek',   3),      -- 6: reports to Hossam
+-- ('Karim Wael',     3),      -- 7: reports to Hossam
+-- ('Nada Ashraf',    4);      -- 8: reports to Dina
